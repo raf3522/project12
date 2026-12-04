@@ -13,7 +13,22 @@ public class Ball extends Entity {
 
     @Override
     public void update() {
+        x += vx;
+        y += vy;
+        vx *= 0.98;
+        vy *= 0.98;
+
+        if(vx + vy <= 0.005){
+            vx = 0;
+            vy = 0;
+        }
     }
+
+    public boolean isMoving {
+        if(vx!=0 || vy!=0){
+            return ture;
+        } 
+    } 
 
     public double getVx() { return vx; }
     public double getVy() { return vy; }
