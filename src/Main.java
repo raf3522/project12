@@ -23,6 +23,10 @@ public class Main {
         gamePanel.addKeyListener(keyHandler);
         gamePanel.setFocusable(true);
 
+        MouseHandler mouseHandler = new MouseHandler(model);
+        gamePanel.addMouseListener(mouseHandler);
+        gamePanel.addMouseMotionListener(mouseHandler);
+
         window.pack();
 
         window.setLocationRelativeTo(null);
