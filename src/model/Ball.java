@@ -18,17 +18,19 @@ public class Ball extends Entity {
         vx *= 0.98;
         vy *= 0.98;
 
-        if(vx + vy <= 0.005){
+        if(vx*vx + vy*vy <= 0.005){
             vx = 0;
             vy = 0;
         }
     }
 
-    public boolean isMoving {
-        if(vx!=0 || vy!=0){
-            return ture;
-        } 
-    } 
+    public boolean isMoving() {
+        if(vx != 0 || vy != 0){
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     public double getVx() { return vx; }
     public double getVy() { return vy; }
