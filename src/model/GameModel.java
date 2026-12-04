@@ -1,11 +1,11 @@
 package model;
 
-private boolean isDragging = false;
-private double startX, startY;
-private double currentX, currentY;
-
 
 public class GameModel {
+
+    private boolean isDragging = false;
+    private double startX, startY;
+    private double currentX, currentY;
 
     private final Ball ball;
 
@@ -49,6 +49,12 @@ public class GameModel {
         double dx = startX - x;
         double dy = startY - y;
 
+        //ほとんど引っ張ってない時は発射しない
+        if(dx*dx + dy*dy < 10.0){
+            return;
+        }
+
+
         double speed = 15.0;
         double angle = Math.atan2(dy,dx);
         double vx = speed * Math.cos(angle);
@@ -63,6 +69,10 @@ public class GameModel {
         return ball;
     }
 
-
+    public boolean isDragging() { return isDragging; }
+    public double getStartX() { return startX; }
+    public double getStartY() { return startY; }
+    public double getCurrentX() { return currentX; }
+    public double getCurrentY() { return currentY; }
 
 }
