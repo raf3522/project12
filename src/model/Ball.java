@@ -32,6 +32,10 @@ public class Ball extends Entity {
         }
     }
 
+    //方向反転，壁で跳ね返ったときに使う
+    public void reverseVx() {this.vx = -this.vx;}
+    public void reverseVy() {this.vy = -this.vy;}
+
     public double getVx() { return vx; }
     public double getVy() { return vy; }
     public void setVelocity(double vx, double vy) {
