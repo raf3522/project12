@@ -12,6 +12,7 @@ import model.GameModel;
 
 public class GamePanel extends JPanel {
 
+    //ゲームサイズ
     final int screenWidth = 450;
     final int screenHeight = 800;
 
@@ -25,6 +26,7 @@ public class GamePanel extends JPanel {
         this.setDoubleBuffered(true);
     }
 
+    //再描画
     @Override
     public void paintComponent(Graphics g) {
 

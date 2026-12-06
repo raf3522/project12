@@ -19,7 +19,8 @@ public class Main {
 
         GamePanel gamePanel = new GamePanel(model);
         window.add(gamePanel);
-        
+  
+        //キー入力，マウス入力の受け取り
         KeyHandler keyHandler = new KeyHandler(model);
         gamePanel.addKeyListener(keyHandler);
 
@@ -29,12 +30,12 @@ public class Main {
 
         gamePanel.setFocusable(true);
 
+        //画面サイズ，場所の固定
         window.pack();
-
         window.setLocationRelativeTo(null);
         window.setVisible(true);
 
-        GameLoop gameLoop = new GameLoop(model, gamePanel);
+        GameLoop gameLoop = new GameLoop(model, gamePanel);//ゲーム処理
         gameLoop.startGameThread();
     }
 }

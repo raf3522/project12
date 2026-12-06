@@ -12,15 +12,18 @@ public class GameLoop implements Runnable {
     private final GamePanel gamePanel;
 
     public GameLoop(GameModel model, GamePanel gamePanel) {
+
         this.model = model;
         this.gamePanel = gamePanel;
     }
 
     public void startGameThread() {
+
         gameThread = new Thread(this);
         gameThread.start();
     }
 
+    //FPS固定処理
     @Override
     public void run() {
 

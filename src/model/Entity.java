@@ -1,5 +1,6 @@
 package model;
 
+//画面上の物体の共通クラス，位置と大きさのみ
 public abstract class Entity {
 
     protected double x;

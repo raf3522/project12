@@ -17,6 +17,7 @@ public class GameModel {
         ball.update();
     }
 
+    //マウスを押したとき
     public void onMousePressed(double x, double y){
         if(ball.isMoving()){
             return;
