@@ -42,6 +42,41 @@ public class GamePanel extends JPanel implements GameListener {
         int x = (int)ball.getX(), y = (int)ball.getY(), r = (int)ball.getRadius();
         g2.fillOval(x - r, y - r, r * 2, r * 2);
 
+        //引っ張っている場合のみ矢印を書く
+        if(model.isDragging()){
+
+            //矢印を引きたい角度,大きさの決定
+            double dx = model.getStartX() - model.getCurrentX();
+            double dy = model.getStartY() - model.getCurrentY();
+            double angle = Math.atan2(dy, dx);
+            double dist = dx * dx + dy * dy;
+            int length = (int) Math.min(Math.sqrt(dist), 120.0);
+
+
+            Graphics2D gn = (Graphics2D) g2.create();
+            gn.translate(ball.getX() , ball.getY());
+            gn.rotate(angle);
+
+            gn.setColor(Color.RED);
+            if(length >= 25.0) {
+                gn.fillRect(0, -4, length, 8);
+
+                gn.translate(length, 0);
+                gn.rotate(Math.PI * 5 / 6);
+                gn.fillRect(0, -4, 30, 8);
+
+                gn.rotate(Math.PI / 3);
+                gn.fillRect(0, -4, 30, 8);
+
+                gn.rotate(Math.PI * 5 / 6);
+                gn.translate(-length, 0);
+                gn.rotate(Math.PI);
+                gn.fillRect(0, -4, (length - 20) / 2, 8);
+            }
+
+            gn.dispose();
+        }
+
         g2.dispose();
     }
 }

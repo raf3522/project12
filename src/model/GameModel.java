@@ -72,7 +72,7 @@ public class GameModel {
         double dy = startY - y;
 
         //ほとんど引っ張ってない時は発射しない
-        if(dx*dx + dy*dy < 10.0){
+        if(dx*dx + dy*dy < 30.0){
             return;
         }
 
