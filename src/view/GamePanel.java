@@ -9,21 +9,24 @@ import javax.swing.JPanel;
 
 import model.Ball;
 import model.GameModel;
+import model.GameListener;
 
-public class GamePanel extends JPanel {
-
-    //ゲームサイズ
-    final int screenWidth = 450;
-    final int screenHeight = 800;
+public class GamePanel extends JPanel implements GameListener {
 
     private final GameModel model;
 
     public GamePanel(GameModel model){
 
         this.model = model;
-        this.setPreferredSize(new Dimension(screenWidth, screenHeight));
+        this.setPreferredSize(new Dimension(GameModel.GAME_WIDTH, GameModel.GAME_HEIGHT));
         this.setBackground(Color.black);
         this.setDoubleBuffered(true);
+    }
+
+    //反射時のエフェクト
+    @Override
+    public void onWallBounce(double x, double y){
+
     }
 
     //再描画
@@ -36,13 +39,9 @@ public class GamePanel extends JPanel {
         g2.setColor(Color.white);
 
         Ball ball = model.getBall();
-        g2.fillOval(
-            (int)ball.getX(),
-            (int)ball.getY(),
-            (int)ball.getSize(),
-            (int)ball.getSize()
-        );
-        
+        int x = (int)ball.getX(), y = (int)ball.getY(), r = (int)ball.getRadius();
+        g2.fillOval(x - r, y - r, r * 2, r * 2);
+
         g2.dispose();
     }
 }

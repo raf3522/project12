@@ -28,6 +28,9 @@ public class Main {
         gamePanel.addMouseListener(mouseHandler);
         gamePanel.addMouseMotionListener(mouseHandler);
 
+        //通知先の追加
+        model.addListener(gamePanel);
+
         gamePanel.setFocusable(true);
 
         //画面サイズ，場所の固定
