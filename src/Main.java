@@ -4,6 +4,7 @@ import controller.GameLoop;
 import model.GameModel;
 import view.GamePanel;
 import controller.KeyHandler;
+import controller.MouseHandler;
 
 public class Main {
     
@@ -21,6 +22,11 @@ public class Main {
         
         KeyHandler keyHandler = new KeyHandler(model);
         gamePanel.addKeyListener(keyHandler);
+
+        MouseHandler mouseHandler = new MouseHandler(model);
+        gamePanel.addMouseListener(mouseHandler);
+        gamePanel.addMouseMotionListener(mouseHandler);
+
         gamePanel.setFocusable(true);
 
         window.pack();

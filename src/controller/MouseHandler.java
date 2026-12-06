@@ -1,11 +1,11 @@
 package controller;
 
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 import model.GameModel;
 
-public class MouseHandler implements MouseAdapter {
+public class MouseHandler extends MouseAdapter {
 
     private final GameModel model;
 
