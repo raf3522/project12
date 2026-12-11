@@ -16,7 +16,6 @@ public class GamePanel extends JPanel implements GameListener {
     private final GameModel model;
 
     public GamePanel(GameModel model){
-
         this.model = model;
         this.setPreferredSize(new Dimension(GameModel.GAME_WIDTH, GameModel.GAME_HEIGHT));
         this.setBackground(Color.black);
@@ -32,19 +31,60 @@ public class GamePanel extends JPanel implements GameListener {
     //再描画
     @Override
     public void paintComponent(Graphics g) {
-
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D)g;
-        g2.setColor(Color.white);
 
-        Ball ball = model.getBall();
-        int x = (int)ball.getX(), y = (int)ball.getY(), r = (int)ball.getRadius();
-        g2.fillOval(x - r, y - r, r * 2, r * 2);
+        //paintEnemies(g2);
+        paintBalls(g2);
+        paintTurnBall(g2);
+        paintArrow(g2);
+
+        g2.dispose();
+    }
+
+    //敵の描画
+    /*private void paintEnemies(Graphics2D g2){
+        g2.setColor(Color.CYAN);
+        for(Enemy enemy : model.getEnemies()){
+            int x = (int) enemy.getX();
+            int y = (int) enemy.getY();
+            int r = (int) enemy.getRadius();
+        }
+    }
+    */
+
+    //味方ボールの描画
+    private void paintBalls(Graphics2D g2){
+        g2.setColor(Color.WHITE);
+        for(Ball ball : model.getBalls()){
+            int x = (int) ball.getX();
+            int y = (int) ball.getY();
+            int r = (int) ball.getRadius();
+            g2.fillOval(x-r,y-r,r*2,r*2);
+        }
+    }
+    
+    //手番ボールの強調
+    private void paintTurnBall(Graphics2D g2){
+        Ball nowBall = model.getNowBall();
+        if(nowBall == null) {return;}
+
+        int x = (int) nowBall.getX();
+        int y = (int) nowBall.getY();
+        int r = (int) nowBall.getRadius();
+
+        g2.setColor(Color.YELLOW);
+        g2.drawOval(x - r - 3, y - r - 3, (r + 3) * 2, (r + 3) * 2);
+    }
+
+    //引っ張り矢印の描写
+    private void paintArrow(Graphics2D g2){
+        Ball nowBall = model.getNowBall();
+        if (nowBall == null){return;}
 
         //引っ張っている場合のみ矢印を書く
         if(model.isDragging()){
-
             //矢印を引きたい角度,大きさの決定
             double dx = model.getStartX() - model.getCurrentX();
             double dy = model.getStartY() - model.getCurrentY();
@@ -54,7 +94,7 @@ public class GamePanel extends JPanel implements GameListener {
 
 
             Graphics2D gn = (Graphics2D) g2.create();
-            gn.translate(ball.getX() , ball.getY());
+            gn.translate(nowBall.getX() , nowBall.getY());
             gn.rotate(angle);
 
             gn.setColor(Color.RED);
@@ -76,7 +116,5 @@ public class GamePanel extends JPanel implements GameListener {
 
             gn.dispose();
         }
-
-        g2.dispose();
     }
 }

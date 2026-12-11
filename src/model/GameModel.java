@@ -9,16 +9,22 @@ public class GameModel {
     public static final int GAME_WIDTH = 450;
     public static final int GAME_HEIGHT = 800;
 
+    private int nowIndex = 0;//今どのボールを操作するのか
+
     private boolean isDragging = false;
     private double startX, startY;
     private double currentX, currentY;
+    enum GameState {AIM, MOV}//ボールをエイミングしているか，ボールが動いているか状態管理に利用．
+    private GameState state = GameState.AIM;//始めはエイミングから．
 
-    private final Ball ball;
+    private final List<Ball> balls = new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
 
     private final List<GameListener> listeners = new ArrayList<>();//イベント発生時の通知先をまとめる
 
     public GameModel() {
-        this.ball = new Ball(225.0, 625.0, 25.0);
+        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, 625.0, 25.0));
+        enemies.add(new Enemy(225.0, 200.0, 40.0, 100, List.of()));
     }
 
     //リスナー追加，組み立てはMain
@@ -34,13 +40,23 @@ public class GameModel {
     }
 
     public void update() {
-        ball.update();
-        checkWall(ball);
+        if(state != GameState.MOV) return;//動いていないなら更新はいらない．
+        boolean checkStopBall = true;//ボールがすべて停止状態か判定する．
+        for(Ball ball : balls){
+            ball.update();
+            checkWall(ball);
+            if(ball.isMoving()) checkStopBall = false;
+        }
+        //もしボールがすべて停止しているのなら状態をAIMに変え，手番のモンスターを次に移す．
+        if(checkStopBall) {
+            state = GameState.AIM;
+            nowIndex = (nowIndex + 1) % balls.size();
+        }
     }
 
     //マウスを押したとき
     public void onMousePressed(double x, double y){
-        if(ball.isMoving()){
+        if(state != GameState.AIM){
             return;
         }
 
@@ -82,7 +98,9 @@ public class GameModel {
         double vx = speed * Math.cos(angle);
         double vy = speed * Math.sin(angle);
 
-        ball.setVelocity(vx, vy);
+        Ball nowBall = balls.get(nowIndex);
+        nowBall.setVelocity(vx, vy);
+        state = GameState.MOV;//ボールが動いている状態に変更．
 
     }
 
@@ -112,9 +130,11 @@ public class GameModel {
         }
     }
 
-    public Ball getBall() {
-        return ball;
-    }
+    public Ball getBall() { return getNowBall();}//後で消す
+    public Ball getNowBall() { return balls.get(nowIndex); }
+    public List<Ball> getBalls() { return balls; }
+
+    public List<Enemy> getEnemies() { return enemies; }
 
     public boolean isDragging() { return isDragging; }
     public double getStartX() { return startX; }

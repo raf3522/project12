@@ -8,19 +8,14 @@ public class EnemyAttack {
     private int nowTurn;
 
     public EnemyAttack(AttackType type, int power, int firstTurn, int maxTurn) {
-        this.type = null;
-        this.power = 0;
+        this.type = type;
+        this.power = power;
+        this.nowTurn = firstTurn;
+        this.maxTurn = maxTurn;
     }
 
-    public AttackType getType() {
-        return null;
-    }
+    public AttackType getType() { return type; }
+    public int getPower() { return power; }
+    public int getNowTurn() { return nowTurn; }
 
-    public int getPower() {
-        return 0;
-    }
-
-    public int getNowTurn() {
-        return 0;
-    }
 }

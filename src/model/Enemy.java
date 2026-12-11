@@ -10,6 +10,9 @@ public class Enemy extends Entity {
 
     public Enemy(double x, double y, double radius, int defHp, List<EnemyAttack> attacks) {
         super(x, y, radius);
+        this.defHp = defHp;
+        this.hp = defHp;
+        this.attacks = attacks;
     }
 
     @Override
