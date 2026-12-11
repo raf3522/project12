@@ -35,7 +35,7 @@ public class GamePanel extends JPanel implements GameListener {
 
         Graphics2D g2 = (Graphics2D)g;
 
-        paintEnemies(g2);
+        //paintEnemies(g2);
         paintBalls(g2);
         paintTurnBall(g2);
         paintArrow(g2);
@@ -44,7 +44,7 @@ public class GamePanel extends JPanel implements GameListener {
     }
 
     //敵の描画
-    private void paintEnemies(Graphics2D g2){
+    /*private void paintEnemies(Graphics2D g2){
         g2.setColor(Color.CYAN);
         for(Enemy enemy : model.getEnemies()){
             int x = (int) enemy.getX();
@@ -52,6 +52,7 @@ public class GamePanel extends JPanel implements GameListener {
             int r = (int) enemy.getRadius();
         }
     }
+    */
 
     //味方ボールの描画
     private void paintBalls(Graphics2D g2){
