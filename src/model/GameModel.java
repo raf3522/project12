@@ -18,11 +18,13 @@ public class GameModel {
     private GameState state = GameState.AIM;//始めはエイミングから．
 
     private final List<Ball> balls = new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
 
     private final List<GameListener> listeners = new ArrayList<>();//イベント発生時の通知先をまとめる
 
     public GameModel() {
         for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, 625.0, 25.0));
+        enemies.add(new Enemy(225.0, 200.0, 40.0, 100, List.of()));
     }
 
     //リスナー追加，組み立てはMain
@@ -128,15 +130,11 @@ public class GameModel {
         }
     }
 
-    public Ball getBall(){return getNowBall();}//後で消す
+    public Ball getBall() { return getNowBall();}//後で消す
+    public Ball getNowBall() { return balls.get(nowIndex); }
+    public List<Ball> getBalls() { return balls; }
 
-    public Ball getNowBall() {
-        return balls.get(nowIndex);
-    }
-
-    public List<Ball> getBalls(){
-        return balls;
-    }
+    public List<Enemy> getEnemies() { return enemies; }
 
     public boolean isDragging() { return isDragging; }
     public double getStartX() { return startX; }
