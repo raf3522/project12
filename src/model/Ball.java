@@ -4,11 +4,23 @@ public class Ball extends Entity {
 
     private double vx;
     private double vy;
+    private double speed;
+    private int power;
+    private int hp;
 
-    public Ball(double x, double y, double size) {
-        super(x, y, size);
+
+    public Ball(double x, double y, double radius, double speed, int power, int hp) {
+        super(x, y, radius);
         this.vx = 0;
         this.vy = 0;
+        this.speed = speed;
+        this.power = power;
+        this.hp = hp;
+    }
+
+    // あとでこの三行消す (エラーを避けるために残した)
+    public Ball(double x, double y, double radius) {
+        this(x, y, radius, 50.0, 100, 1000);
     }
 
     @Override
@@ -38,6 +50,11 @@ public class Ball extends Entity {
 
     public double getVx() { return vx; }
     public double getVy() { return vy; }
+    public double getSpeed() { return speed; }
+    public int getPower() { return power; }
+    public int getHp() { return hp; }
+
+
     public void setVelocity(double vx, double vy) {
         this.vx = vx;
         this.vy = vy;
