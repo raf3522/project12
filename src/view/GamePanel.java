@@ -23,10 +23,14 @@ public class GamePanel extends JPanel implements GameListener {
         this.setDoubleBuffered(true);
     }
 
-    //反射時のエフェクト
+    //壁反射時のエフェクト
     @Override
     public void onWallBounce(double x, double y){
+    }
 
+    //敵接触時のエフェクト
+    @Override
+    public void onEnemy(double x, double y){
     }
 
     //再描画

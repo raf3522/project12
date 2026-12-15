@@ -23,7 +23,7 @@ public class GameModel {
     private final List<GameListener> listeners = new ArrayList<>();//イベント発生時の通知先をまとめる
 
     public GameModel() {
-        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, 625.0, 25.0, 100.0, 100, 100));
+        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, 625.0, 25.0, 40.0, 100, 100));
         enemies.add(EnemyCreator.create(EnemyType.BOSS, 225.0, 200.0));
     }
 
@@ -33,9 +33,16 @@ public class GameModel {
     }
 
     //壁判定時の通知
-    private void notifyWallBounce(double x, double y){
+    private void notifyWallBounce(double x, double y) {
         for(GameListener l : listeners) {
             l.onWallBounce(x, y);
+        }
+    }
+
+    //敵接触時の通知
+    private void notifyOnEnemy(double x, double y) {
+        for(GameListener l : listeners) {
+            l.onEnemy(x, y);
         }
     }
 
@@ -45,6 +52,9 @@ public class GameModel {
         for(Ball ball : balls){
             ball.update();
             checkWall(ball);
+            for(Enemy enemy : enemies) {
+                checkOnEnemy(ball, enemy);
+            }
             if(ball.isMoving()) checkStopBall = false;
         }
         //もしボールがすべて停止しているのなら状態をAIMに変え，手番のモンスターを次に移す．
@@ -104,6 +114,7 @@ public class GameModel {
 
     }
 
+    //壁との衝突判定
     private void checkWall(Ball ball) {
         
         double x = ball.getX(), y = ball.getY(), r = ball.getRadius();
@@ -127,6 +138,34 @@ public class GameModel {
             ball.setY(GAME_HEIGHT - r);
             ball.reverseVy();
             notifyWallBounce(x, GAME_HEIGHT);
+        }
+    }
+
+    //敵との衝突判定
+    private void checkOnEnemy(Ball ball, Enemy enemy) {
+
+        double bx = ball.getX(), by = ball.getY(), br = ball.getRadius(); //ボールの情報
+        double ex = enemy.getX(), ey = enemy.getY(), er = enemy.getRadius(); //敵の情報
+
+        double dx = bx - ex, dy = by - ey; 
+
+        double dist = (bx - ex) * (bx - ex) + (by - ey) * (by - ey); //中心距離の二乗
+        if(dist >= (br + er) * (br + er)) return;//衝突していないなら終了
+        double angle = Math.atan2(dy,dx);
+        //衝突した座標
+        double colX = ex + (br + er) * Math.cos(angle);
+        double colY = ey + (br + er) * Math.sin(angle);
+        ball.setX(colX); ball.setY(colY);//めり込みを戻す
+
+        double vx = ball.getVx(), vy = ball.getVy();
+        double dot = vx * Math.cos(angle) + vy * Math.sin(angle);
+        if (dot < 0) {
+            double bounce = 0.95; 
+            double newVx = (vx - 2.0 * dot * Math.cos(angle)) * bounce;
+            double newVy = (vy - 2.0 * dot * Math.sin(angle)) * bounce;
+            ball.setVelocity(newVx, newVy);
+
+            notifyOnEnemy(ex + er * Math.cos(angle), ey + er * Math.sin(angle));
         }
     }
 
