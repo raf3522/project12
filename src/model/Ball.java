@@ -18,11 +18,6 @@ public class Ball extends Entity {
         this.hp = hp;
     }
 
-    // あとでこの三行消す (エラーを避けるために残した)
-    public Ball(double x, double y, double radius) {
-        this(x, y, radius, 50.0, 100, 1000);
-    }
-
     @Override
     public void update() {
         x += vx;
