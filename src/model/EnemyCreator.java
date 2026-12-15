@@ -24,9 +24,5 @@ public class EnemyCreator {
             default:
                 throw new IllegalArgumentException("未定義の敵タイプです: " + type);
         }
-
-
-
-
     }
 }
