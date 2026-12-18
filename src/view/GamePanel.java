@@ -67,6 +67,7 @@ public class GamePanel extends JPanel implements GameListener {
             int y = (int) ball.getY();
             int r = (int) ball.getRadius();
             g2.fillOval(x-r,y-r,r*2,r*2);
+
         }
     }
     

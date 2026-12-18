@@ -22,10 +22,13 @@ public class Ball extends Entity {
     public void update() {
         x += vx;
         y += vy;
-        vx *= 0.988;
-        vy *= 0.988;
 
-        if(vx*vx + vy*vy <= 0.5 * 0.5){
+        double speedSq = vx * vx + vy * vy;
+        double friction = (speedSq < 8.0 * 8.0) ? 0.92 : 0.995;
+        vx *= friction;
+        vy *= friction;
+
+        if(vx * vx + vy * vy <= 0.5 * 0.5){
             vx = 0;
             vy = 0;
         }

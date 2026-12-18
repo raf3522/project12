@@ -9,6 +9,11 @@ public class GameModel {
     public static final int GAME_WIDTH = 450;
     public static final int GAME_HEIGHT = 800;
 
+    public static final int FIELD_LEFT = 10;
+    public static final int FIELD_RIGHT = 440;
+    public static final int FIELD_TOP = 20;
+    public static final int FIELD_BOTTOM = 700;
+
     private int nowIndex = 0;//今どのボールを操作するのか
 
     private boolean isDragging = false;
@@ -20,11 +25,30 @@ public class GameModel {
     private final List<Ball> balls = new ArrayList<>();
     private final List<Enemy> enemies = new ArrayList<>();
 
+    private StageData nowStage;
+    private int nowSectionIndex = 0;
+
     private final List<GameListener> listeners = new ArrayList<>();//イベント発生時の通知先をまとめる
 
     public GameModel() {
-        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, 625.0, 25.0, 40.0, 100, 100));
-        enemies.add(EnemyCreator.create(EnemyType.BOSS, 225.0, 200.0));
+        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, FIELD_BOTTOM - 70.0, 25.0, 40.0, 100, 100));
+        loadStage(StageCreator.create(1));
+    }
+
+    //ステージ情報を読み込む
+    public void loadStage(StageData stage) {
+        this.nowStage = stage;
+        this.nowSectionIndex = 0;
+        loadSection(nowSectionIndex);
+    }
+
+    //指定セクションの敵を盤面に配置する
+    private void loadSection(int index) {
+        enemies.clear();
+        if(nowStage == null || index < 0 || index >= nowStage.getSectionCount()) {
+            return;
+        }
+        enemies.addAll(nowStage.getSection(index).getEnemies());
     }
 
     //リスナー追加，組み立てはMain
@@ -119,25 +143,25 @@ public class GameModel {
         
         double x = ball.getX(), y = ball.getY(), r = ball.getRadius();
 
-        if(x < r){
-            ball.setX(r);
+        if(x < FIELD_LEFT + r){
+            ball.setX(FIELD_LEFT + r);
             ball.reverseVx();
-            notifyWallBounce(0, y);
+            notifyWallBounce(FIELD_LEFT, y);
         }
-        else if(x > GAME_WIDTH - r ){
-            ball.setX(GAME_WIDTH - r);
+        else if(x > FIELD_RIGHT - r){
+            ball.setX(FIELD_RIGHT - r);
             ball.reverseVx();
-            notifyWallBounce(GAME_WIDTH, y);
+            notifyWallBounce(FIELD_RIGHT, y);
         }
-        if(y < r){
-            ball.setY(r);
+        if(y < FIELD_TOP + r){
+            ball.setY(FIELD_TOP + r);
             ball.reverseVy();
-            notifyWallBounce(x, 0);
+            notifyWallBounce(x, FIELD_TOP);
         }
-        else if(y > GAME_HEIGHT - r){
-            ball.setY(GAME_HEIGHT - r);
+        else if(y > FIELD_BOTTOM - r){
+            ball.setY(FIELD_BOTTOM - r);
             ball.reverseVy();
-            notifyWallBounce(x, GAME_HEIGHT);
+            notifyWallBounce(x, FIELD_BOTTOM);
         }
     }
 
@@ -160,7 +184,7 @@ public class GameModel {
         double vx = ball.getVx(), vy = ball.getVy();
         double dot = vx * Math.cos(angle) + vy * Math.sin(angle);
         if (dot < 0) {
-            double bounce = 0.95; 
+            double bounce = 0.98; //接触時減速
             double newVx = (vx - 2.0 * dot * Math.cos(angle)) * bounce;
             double newVy = (vy - 2.0 * dot * Math.sin(angle)) * bounce;
             ball.setVelocity(newVx, newVy);

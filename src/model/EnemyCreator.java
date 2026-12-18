@@ -5,6 +5,7 @@ import java.util.List;
 public class EnemyCreator {
 
     public static Enemy create(EnemyType type, double x, double y) {
+        
         switch (type) {
             case ZAKO:  //半径体力攻撃力ターン数など仮の数字
                 return new Enemy (

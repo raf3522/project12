@@ -19,4 +19,8 @@ public class Enemy extends Entity {
     public void update() {
 
     }
+
+    public int getDefHp() { return defHp; }
+    public int getHp() { return hp; }
+    public List<EnemyAttack> getAttacks() { return attacks; }
 }
