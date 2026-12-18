@@ -20,6 +20,19 @@ public class Enemy extends Entity {
 
     }
 
+    //ダメージを与える
+    public void onDameged(int power) {
+
+        this.hp -= power;
+    }
+    
+    public boolean dead() {
+
+        if(hp <= 0) return true;
+        else return false;
+    }
+
+
     public int getDefHp() { return defHp; }
     public int getHp() { return hp; }
     public List<EnemyAttack> getAttacks() { return attacks; }
