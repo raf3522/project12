@@ -31,7 +31,7 @@ public class GameModel {
     private final List<GameListener> listeners = new ArrayList<>();//イベント発生時の通知先をまとめる
 
     public GameModel() {
-        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, FIELD_BOTTOM - 70.0, 25.0, 40.0, 1000, 100));
+        for(int i = 0; i < 4; i++) balls.add(new Ball(75.0 + 100.0 * i, FIELD_BOTTOM - 70.0, 25.0, 40.0, 100, 100));
         loadStage(StageCreator.create(1));
     }
 
