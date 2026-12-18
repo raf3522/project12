@@ -86,6 +86,8 @@ public class GameModel {
             state = GameState.AIM;
             nowIndex = (nowIndex + 1) % balls.size();
         }
+
+        enemies.removeIf(Enemy::dead);
     }
 
     //マウスを押したとき
@@ -188,6 +190,7 @@ public class GameModel {
             double newVx = (vx - 2.0 * dot * Math.cos(angle)) * bounce;
             double newVy = (vy - 2.0 * dot * Math.sin(angle)) * bounce;
             ball.setVelocity(newVx, newVy);
+            enemy.onDameged(ball.getPower());//ダメージを与える
 
             notifyOnEnemy(ex + er * Math.cos(angle), ey + er * Math.sin(angle));
         }
